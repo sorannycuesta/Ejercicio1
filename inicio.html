@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Presentación Personal - Soranny</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS mejoradas */
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #f093fb;
+            --accent: #4facfe;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --error: #f56565;
+            
+            --background: #fafbfc;
+            --surface: #ffffff;
+            --surface-alt: #f7fafc;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --text-muted: #a0aec0;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.2);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--accent));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), var(--primary));
+            --gradient-surface: linear-gradient(135deg, #ffffff, #f8fafc);
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 24px;
+        }
+
+        [data-theme="dark"] {
+            --background: #0f172a;
+            --surface: #1e293b;
+            --surface-alt: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --border-light: #475569;
+            --gradient-surface: linear-gradient(135deg, #1e293b, #334155);
+        }
+
+        /* Reset y base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+            font-weight: 400;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* Partículas de fondo */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.7; }
+        }
+
+        /* Barra de progreso mejorada */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Navegación mejorada */
+        .nav-bg {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .nav-bg {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom-color: var(--border);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: var(--shadow-sm);
+        }
+
+        [data-theme="dark"] .nav-scrolled {
+            background: rgba(15, 23, 42, 0.98) !important;
+        }
+
+        .navegacion-principal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .navegacion-principal a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .navegacion-principal a:hover {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .navegacion-principal a.active {
+            color: white;
+            background: var(--gradient-primary);
+        }
+
+        /* Layout principal mejorado */
+        #wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+        }
+
+        /* Posts con diseño moderno */
+        .post {
+            background: var(--gradient-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-xl);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .post:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .post > header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .post > header .title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .post > header .title p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            line-height: 1.6;
+        }
+
+        .post-content {
+            padding: 2rem;
+        }
+
+        .post-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Imágenes mejoradas - tamaño reducido */
+        .image-featured {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .image-featured img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-featured:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-featured::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .image-featured:hover::after {
+            opacity: 1;
+        }
+
+        /* Footer del post */
+        .post-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .post-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Botón mejorado */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Sidebar mejorada */
+        #sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            background: var(--gradient-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .sidebar-section:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Profile intro mejorada */
+        .profile-intro {
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid transparent;
+            background: var(--gradient-primary);
+            padding: 4px;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .profile-intro p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Mini posts mejorados */
+        .mini-post {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .mini-post:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .mini-post-image {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .mini-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-post-content h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .mini-post-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Formulario de contacto mejorado */
+        .contact-form {
+            background: var(--gradient-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--border-radius-xl);
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--surface);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Botón de tema oscuro mejorado */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 998;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        /* Efectos de aparición mejorados */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Responsive mejorado */
+        @media (max-width: 1200px) {
+            #wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 100px 1.5rem 2rem;
+            }
+            
+            #sidebar {
+                position: static;
+                order: -1;
+            }
+            
+            .navegacion-principal {
+                padding: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #wrapper {
+                padding: 90px 1rem 2rem;
+            }
+            
+            .post, .sidebar-section {
+                border-radius: var(--border-radius);
+            }
+            
+            .post > header, .post-content, .post-footer {
+                padding: 1.5rem;
+            }
+            
+            .sidebar-section {
+                padding: 1.5rem;
+            }
+            
+            .navegacion-principal a {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+            
+            .image-featured {
+                height: 220px;
+                margin: 1rem 0;
+            }
+            
+            .mini-post {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mini-post-image {
+                width: 100%;
+                height: 150px;
+                align-self: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navegacion-principal {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .navegacion-principal a {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .theme-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .post > header .title h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Loader de página */
+        .page-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .page-loader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-light);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 150%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary);
+            color: var(--surface);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .tooltip:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loader de página -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- Partículas de fondo -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Barra de progreso -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="nav-bg" id="navbar">
+        <div class="navegacion-principal">
+            <a href="#inicio" class="nav-link active">Inicio</a>
+            <a href="#sobre-mi" class="nav-link">Sobre Mí</a>
+            <a href="#proyectos" class="nav-link">Proyectos</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Botón de tema oscuro -->
+    <button class="theme-toggle tooltip" id="themeToggle" data-tooltip="Cambiar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Contenido principal -->
+    <div id="wrapper">
+        <!-- Main content -->
+        <main id="main">
+            <!-- Post de inicio -->
+            <article class="post fade-in" id="inicio">
+                <header>
+                    <div class="title">
+                        <h2>Hola, soy Soranny 👋</h2>
+                        <p>Desarrolladora en formación apasionada por crear experiencias digitales únicas que combinan tecnología, diseño y creatividad.</p>
+                    </div>
+                </header>
+                <div class="post-content">
+                    <div class="image-featured">
+                        <img src="https://share.google/images/SNzWqZb8xhHQVPi6V" alt="Desarrollo web moderno">
+                    </div>
+                    <p>Mi viaje en el desarrollo web comenzó con la curiosidad de entender cómo funcionan las aplicaciones que usamos a diario. Hoy, me especializo en crear soluciones web modernas, responsivas y accesibles que no solo funcionan perfectamente, sino que también ofrecen experiencias memorables.</p>
+                    <p>Con el apoyo incondicional de mi hermana como manager, mantengo un enfoque disciplinado en mi crecimiento profesional, combinando el aprendizaje teórico con proyectos prácticos que fortalecen mi portafolio día a día.</p>
+                </div>
+                <div class="post-footer">
+                    <div class="post-stats">
+                        <span><i class="far fa-heart"></i> 42</span>
+                        <span><i class="far fa-comment"></i> 18</span>
+                        <span><i class="far fa-share"></i> 7</span>
+                    </div>
+                    <a href="#sobre-mi" class="btn">
+                        Conocer más <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Post sobre mi enfoque -->
+            <article class="post fade-in" id="sobre-mi">
+                <header>
+                    <div class="title">
+                        <h2>Mi Enfoque de Desarrollo</h2>
+                        <p>Cómo combino creatividad, tecnología y aprendizaje constante para crear soluciones excepcionales</p>
+                    </div>
+                </header>
+                <div class="post-content">
+                    <div class="image-featured">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Metodología de trabajo">
+                    </div>
+                    <p>Mi filosofía se basa en tres pilares fundamentales: <strong>aprendizaje continuo</strong>, <strong>práctica deliberada</strong> y <strong>creatividad aplicada</strong>. Cada proyecto es una oportunidad para explorar nuevas tecnologías y técnicas que me permitan crear soluciones más elegantes y eficientes.</p>
+                    <p>Integro mis pasiones por el diseño, la música y las artes en mis proyectos digitales, creando experiencias que no solo resuelven problemas técnicos, sino que también conectan emocionalmente con los usuarios.</p>
+                </div>
+                <div class="post-footer">
+                    <a href="#proyectos" class="btn btn-outline">
+                        Ver proyectos <i class="fas fa-code"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Post proyecto actual -->
+            <article class="post fade-in" id="proyectos">
+                <header>
+                    <div class="title">
+                        <h2>Proyecto Destacado</h2>
+                        <p>Sistema web de gestión integral con tecnologías modernas</p>
+                    </div>
+                </header>
+                <div class="post-content">
+                    <div class="image-featured">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1115&q=80" alt="Proyecto web moderno">
+                    </div>
+                    <p>Actualmente desarrollo una plataforma web completa que integra gestión de datos, sistema de reservas y dashboard administrativo. El proyecto utiliza tecnologías modernas como HTML5, CSS3, JavaScript ES6+, PHP y MySQL, con Bootstrap para garantizar una experiencia responsive perfecta.</p>
+                    <p>El enfoque principal está en la usabilidad, accesibilidad y rendimiento, aplicando principios de design thinking y metodologías ágiles para crear una solución que realmente resuelva necesidades reales.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                        <div style="text-align: center; padding: 1rem; background: rgba(102, 126, 234, 0.1); border-radius: 12px;">
+                            <i class="fab fa-html5" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+                            <p style="font-weight: 500; margin: 0;">Desarrollo Moderno</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(240, 147, 251, 0.1); border-radius: 12px;">
+                            <i class="fas fa-database" style="font-size: 2rem; color: var(--secondary); margin-bottom: 0.5rem;"></i>
+                            <p style="font-weight: 500; margin: 0;">Base de Datos</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(72, 187, 120, 0.1); border-radius: 12px;">
+                            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--success); margin-bottom: 0.5rem;"></i>
+                            <p style="font-weight: 500; margin: 0;">Responsive Design</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-footer">
+                    <a href="#contacto" class="btn">
+                        Hablemos del proyecto <i class="fas fa-comments"></i>
+                    </a>
+                </div>
+            </article>
+        </main>
+
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <!-- Profile intro -->
+            <section class="sidebar-section profile-intro slide-in-right">
+                <div class="profile-avatar">
+                    <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1076&q=80" alt="Soranny - Desarrolladora">
+                </div>
+                <p>Desarrolladora en formación. Creando experiencias web memorables con código limpio y diseño centrado en el usuario.</p>
+            </section>
+
+            <!-- Mini posts -->
+            <section class="sidebar-section slide-in-right">
+                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">Últimas Actualizaciones</h3>
+                
+                <div class="mini-post">
+                    <div class="mini-post-image">
+                        <img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Aprendizaje continuo">
+                    </div>
+                    <div class="mini-post-content">
+                        <h3>Nuevas Tecnologías</h3>
+                        <p>Explorando React y Node.js para expandir mis capacidades fullstack y crear aplicaciones más robustas.</p>
+                    </div>
+                </div>
+
+                <div class="mini-post">
+                    <div class="mini-post-image">
+                        <img src="https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Organización y productividad">
+                    </div>
+                    <div class="mini-post-content">
+                        <h3>Metodología Ágil</h3>
+                        <p>Implementando Scrum en mis proyectos personales para mejorar la organización y entrega de resultados.</p>
+                    </div>
+                </div>
+
+                <div class="mini-post">
+                    <div class="mini-post-image">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1339&q=80" alt="Creatividad digital">
+                    </div>
+                    <div class="mini-post-content">
+                        <h3>Design System</h3>
+                        <p>Creando mi propio sistema de diseño para mantener consistencia visual en todos mis proyectos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habilidades técnicas -->
+            <section class="sidebar-section slide-in-right">
+                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">Habilidades Técnicas</h3>
+                
+                <div class="skills-grid" style="display: grid; gap: 1rem;">
+                    <div class="skill-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--surface-alt); border-radius: var(--border-radius); transition: var(--transition);">
+                        <span style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+                            <i class="fab fa-html5" style="color: #e34c26;"></i>
+                            HTML5/CSS3
+                        </span>
+                        <div style="width: 80px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 90%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--surface-alt); border-radius: var(--border-radius); transition: var(--transition);">
+                        <span style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+                            <i class="fab fa-js-square" style="color: #f7df1e;"></i>
+                            JavaScript
+                        </span>
+                        <div style="width: 80px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 85%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--surface-alt); border-radius: var(--border-radius); transition: var(--transition);">
+                        <span style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+                            <i class="fab fa-php" style="color: #777bb4;"></i>
+                            PHP/MySQL
+                        </span>
+                        <div style="width: 80px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 80%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--surface-alt); border-radius: var(--border-radius); transition: var(--transition);">
+                        <span style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+                            <i class="fab fa-bootstrap" style="color: #7952b3;"></i>
+                            Bootstrap
+                        </span>
+                        <div style="width: 80px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 88%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item" style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--surface-alt); border-radius: var(--border-radius); transition: var(--transition);">
+                        <span style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+                            <i class="fas fa-paint-brush" style="color: var(--secondary);"></i>
+                            Frameworks
+                        </span>
+                        <div style="width: 80px; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 78%; height: 100%; background: var(--gradient-secondary); border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formulario de contacto -->
+            <section class="sidebar-section contact-form slide-in-right" id="contacto">
+                <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">¡Conectemos!</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">¿Tienes un proyecto en mente o simplemente quieres conversar sobre desarrollo? Me encantaría escucharte.</p>
+                
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Asunto</label>
+                        <select id="subject" class="form-control" required>
+                            <option value="">Selecciona un tema</option>
+                            <option value="proyecto">Nuevo Proyecto</option>
+                            <option value="colaboracion">Colaboración</option>
+                            <option value="consulta">Consulta Técnica</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                        Enviar mensaje <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+
+                <div class="social-links" style="margin-top: 2rem; text-align: center;">
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem; color: var(--text-secondary);">También me encuentras en:</h4>
+                    <div style="display: flex; justify-content: center; gap: 1rem;">
+                        <a href="#" class="social-link tooltip" data-tooltip="LinkedIn" style="width: 40px; height: 40px; background: var(--gradient-primary); color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition);">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link tooltip" data-tooltip="GitHub" style="width: 40px; height: 40px; background: var(--text-primary); color: var(--surface); display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition);">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link tooltip" data-tooltip="Twitter" style="width: 40px; height: 40px; background: #1da1f2; color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition);">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link tooltip" data-tooltip="Email" style="width: 40px; height: 40px; background: var(--gradient-secondary); color: white; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: var(--transition);">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light); text-align: center;">
+                    <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0;">
+                        © 2025 Soranny. Hecho con <i class="fas fa-heart" style="color: #f56565;"></i> y mucho café.
+                    </p>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Scripts mejorados -->
+    <script>
+        // Configuración global
+        const config = {
+            particleCount: 50,
+            animationDuration: 300,
+            scrollOffset: 100
+        };
+
+        // Loader de página
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('pageLoader');
+            setTimeout(() => {
+                loader.classList.add('fade-out');
+                setTimeout(() => loader.remove(), 500);
+            }, 1000);
+        });
+
+        // Crear partículas animadas
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            
+            for (let i = 0; i < config.particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Navegación activa y smooth scroll
+        function initNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('article[id], section[id]');
+            const navbar = document.getElementById('navbar');
+
+            // Smooth scroll mejorado
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 100;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Actualizar navegación activa
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Detección de scroll para navegación
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                
+                // Cambiar apariencia del navbar
+                if (scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+
+                // Actualizar link activo basado en la sección visible
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                if (currentSection) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + currentSection) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Barra de progreso mejorada
+        function initProgressBar() {
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById('progressBar').style.width = scrolled + '%';
+            });
+        }
+
+        // Tema oscuro mejorado
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            const prefersDark = localStorage.getItem('theme') === 'dark' || 
+                             (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            // Aplicar tema inicial
+            if (prefersDark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                
+                // Actualizar ícono
+                themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+                
+                // Efecto visual
+                themeToggle.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    themeToggle.style.transform = 'scale(1)';
+                }, 150);
+            });
+        }
+
+        // Animaciones de scroll mejoradas
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '-50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Agregar delay escalonado para elementos múltiples
+                        const siblings = entry.target.parentElement.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+                        siblings.forEach((sibling, index) => {
+                            if (sibling === entry.target) {
+                                sibling.style.transitionDelay = `${index * 0.1}s`;
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos con animación
+            document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Manejo del formulario de contacto
+        function initContactForm() {
+            const form = document.getElementById('contactForm');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Simular envío
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡Mensaje enviado!';
+                    submitBtn.style.background = 'var(--success)';
+                    
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.background = '';
+                        form.reset();
+                    }, 3000);
+                }, 2000);
+            });
+        }
+
+        // Efectos hover mejorados para habilidades
+        function initSkillsInteraction() {
+            const skillItems = document.querySelectorAll('.skill-item');
+            
+            skillItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    item.style.transform = 'translateX(8px)';
+                    item.style.boxShadow = 'var(--shadow-md)';
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'translateX(0)';
+                    item.style.boxShadow = 'none';
+                });
+            });
+        }
+
+        // Enlaces sociales con efectos
+        function initSocialLinks() {
+            const socialLinks = document.querySelectorAll('.social-link');
+            
+            socialLinks.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    link.style.transform = 'translateY(-4px) scale(1.1)';
+                });
+                
+                link.addEventListener('mouseleave', () => {
+                    link.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        }
+
+        // Inicializar todo cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initNavigation();
+            initProgressBar();
+            initThemeToggle();
+            initScrollAnimations();
+            initContactForm();
+            initSkillsInteraction();
+            initSocialLinks();
+            
+            console.log('🚀 Soranny\'s Portfolio initialized successfully!');
+        });
+
+        // Optimización de rendimiento
+        let ticking = false;
+        
+        function updateOnScroll() {
+            // Aquí puedes agregar más funciones que necesiten ejecutarse en scroll
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+        
+        window.addEventListener('scroll', updateOnScroll);
+    </script>
+</body>
+
+</html>

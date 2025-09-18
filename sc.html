@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Completa - Sistema de Gestión Escolar</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --admin: #9b59b6;
+            --teacher: #e67e22;
+            --student: #3498db;
+            --owner: #1abc9c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .folder {
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+        
+        .folder-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .folder-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+        
+        .folder-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+        
+        .file-list {
+            list-style-type: none;
+        }
+        
+        .file-item {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .file-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .file-name {
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .file-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .file-desc {
+            color: #555;
+            margin-left: 28px;
+        }
+        
+        .admin-color {
+            color: var(--admin);
+        }
+        
+        .teacher-color {
+            color: var(--teacher);
+        }
+        
+        .student-color {
+            color: var(--student);
+        }
+        
+        .owner-color {
+            color: var(--owner);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            list-style-type: none;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .nav-tabs li {
+            margin-right: 10px;
+        }
+        
+        .nav-tabs a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-tabs a:hover, .nav-tabs a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .badge-admin {
+            background-color: var(--admin);
+            color: white;
+        }
+        
+        .badge-teacher {
+            background-color: var(--teacher);
+            color: white;
+        }
+        
+        .badge-student {
+            background-color: var(--student);
+            color: white;
+        }
+        
+        .badge-owner {
+            background-color: var(--owner);
+            color: white;
+        }
+        
+        .badge-php {
+            background-color: #8892BF;
+            color: white;
+        }
+        
+        .badge-js {
+            background-color: #F7DF1E;
+            color: black;
+        }
+        
+        .badge-css {
+            background-color: #1572B6;
+            color: white;
+        }
+        
+        .badge-md {
+            background-color: #000000;
+            color: white;
+        }
+        
+        .search-box {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            color: #777;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tabs li {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestión Escolar - Documentación Completa</h1>
+            <p class="subtitle">Análisis de todos los archivos y carpetas para la sustentación del proyecto</p>
+        </header>
+        
+        <div class="card">
+            <h2>Estructura General del Sistema</h2>
+            <p>El sistema está organizado en módulos según los roles de usuario: Administrador, Docente, Estudiante y Propietario. Cada módulo tiene sus propios archivos y funcionalidades específicas.</p>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar archivo o funcionalidad...">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <ul class="nav-tabs">
+                <li><a href="#" class="active" onclick="showSection('raiz')">Raíz Principal</a></li>
+                <li><a href="#" onclick="showSection('admin')">Panel Admin</a></li>
+                <li><a href="#" onclick="showSection('teacher')">Panel Docente</a></li>
+                <li><a href="#" onclick="showSection('student')">Panel Estudiante</a></li>
+                <li><a href="#" onclick="showSection('owner')">Panel Propietario</a></li>
+                <li><a href="#" onclick="showSection('otros')">Otros</a></li>
+            </ul>
+            
+            <div id="raiz" class="section active">
+                <div class="folder">
+                    <div class="folder-header">
+                        <div class="folder-icon">📁</div>
+                        <h3 class="folder-title">Raíz Principal (archivos fuera de carpetas)</h3>
+                    </div>
+                    
+                    <ul class="file-list">
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> about-us.php
+                                <span class="badge badge-php">PHP</span>
+                            </div>
+                            <div class="file-desc">
+                                Muestra información sobre la institución o el sistema. Contenido estático/HTML con información institucional.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> forgotPassword.php
+                                <span class="badge badge-php">PHP</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite a los usuarios recuperar su contraseña mediante correo electrónico. Utiliza PHPMailer para enviar correos.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> index.js
+                                <span class="badge badge-js">JavaScript</span>
+                            </div>
+                            <div class="file-desc">
+                                Contiene funciones JavaScript para validaciones e interacciones en la página principal.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> index.php
+                                <span class="badge badge-php">PHP</span>
+                            </div>
+                            <div class="file-desc">
+                                Página de inicio del sistema. Muestra el login y redirige según el rol del usuario.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> login-backend.php
+                                <span class="badge badge-php">PHP</span>
+                            </div>
+                            <div class="file-desc">
+                                Procesa el formulario de inicio de sesión, valida credenciales en la base de datos y redirige según el rol.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> login-form-style.css
+                                <span class="badge badge-css">CSS</span>
+                            </div>
+                            <div class="file-desc">
+                                Define los estilos visuales del formulario de login.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> login.php
+                                <span class="badge badge-php">PHP</span>
+                            </div>
+                            <div class="file-desc">
+                                Formulario de inicio de sesión para ingresar usuario y contraseña.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> README.md
+                                <span class="badge badge-md">Markdown</span>
+                            </div>
+                            <div class="file-desc">
+                                Archivo de documentación con instrucciones de instalación y uso del sistema.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="admin" class="section">
+                <div class="folder">
+                    <div class="folder-header">
+                        <div class="folder-icon">📁</div>
+                        <h3 class="folder-title admin-color">admin_panel/ (Panel de Administración)</h3>
+                    </div>
+                    
+                    <ul class="file-list">
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> attendence.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Gestiona la asistencia de los estudiantes. Permite registrar, ver y editar asistencias.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> buses.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite administrar la información de transporte escolar (buses, rutas, conductores).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> dashboard.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Panel principal del administrador con estadísticas y accesos rápidos a todas las funcionalidades.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> marks.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Gestión de calificaciones de los estudiantes. Permite registrar, modificar y consultar notas.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> notes.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite al administrador gestionar apuntes y materiales de apoyo para los cursos.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> noticeboard.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Módulo para gestionar noticias o circulares de la institución.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> script.js
+                                <span class="badge badge-js">JavaScript</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Funciones dinámicas en JavaScript para el panel del administrador.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> searchFunction.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Implementa el buscador de datos dentro del panel de administración.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> settings-style.css
+                                <span class="badge badge-css">CSS</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Estilos CSS para la configuración del panel de administrador.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> settings.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Configuraciones generales del sistema (nombre de la institución, parámetros, etc.).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> student.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite administrar estudiantes: registrar, editar o eliminar.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> style.css
+                                <span class="badge badge-css">CSS</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Hojas de estilo para el diseño visual del panel de administración.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> subjects.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite gestionar materias o asignaturas del sistema educativo.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> syllabus.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Gestión de sílabos o planes de estudio de las materias.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> teacher.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Gestión de docentes: registrar, editar o eliminar.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> timetable.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Gestión de horarios escolares para clases y actividades.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> verifyRoleRedirect.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-admin">Admin</span>
+                            </div>
+                            <div class="file-desc">
+                                Verifica el rol del usuario y redirige al módulo correcto.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="teacher" class="section">
+                <div class="folder">
+                    <div class="folder-header">
+                        <div class="folder-icon">📁</div>
+                        <h3 class="folder-title teacher-color">teacher_panel/ (Panel de Docentes)</h3>
+                    </div>
+                    
+                    <ul class="file-list">
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> attendence.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite al profesor registrar la asistencia de los estudiantes.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> dashboard.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Panel principal del docente con resumen de sus clases y actividades.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> marks.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Módulo donde el profesor registra y gestiona calificaciones de estudiantes.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> notes.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                El docente puede subir materiales y apuntes para los estudiantes.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> noticeboard.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                El docente consulta avisos y circulares de la institución.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> script.js
+                                <span class="badge badge-js">JavaScript</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Funciones dinámicas en JavaScript para el panel docente.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> settings-style.css
+                                <span class="badge badge-css">CSS</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Estilos CSS para la configuración del perfil docente.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> settings.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Configuración de la cuenta del docente (cambiar contraseña, datos personales).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> style.css
+                                <span class="badge badge-css">CSS</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Hojas de estilo del panel de profesores.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> subjects.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Muestra las materias asignadas al profesor.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> syllabus.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Permite al docente subir sílabos de sus materias.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> timetable.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Muestra los horarios de las clases del docente.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> verifyRoleRedirect.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-teacher">Docente</span>
+                            </div>
+                            <div class="file-desc">
+                                Verifica el rol del usuario y controla accesos al panel docente.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="student" class="section">
+                <div class="folder">
+                    <div class="folder-header">
+                        <div class="folder-icon">📁</div>
+                        <h3 class="folder-title student-color">student_panel/ (Panel de Estudiantes)</h3>
+                    </div>
+                    
+                    <ul class="file-list">
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> attendence.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Muestra al estudiante su historial de asistencia.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> dashboard.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Panel principal del estudiante con accesos a notas y materias.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> marks.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Módulo para que el estudiante consulte sus calificaciones.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> notes.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Descarga de materiales y apuntes publicados por docentes.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> noticeboard.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Visualiza noticias o avisos publicados por la institución.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> script.js
+                                <span class="badge badge-js">JavaScript</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Funciones dinámicas en JavaScript para el panel estudiantil.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> settings-style.css
+                                <span class="badge badge-css">CSS</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Estilos CSS para el módulo de configuración del estudiante.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> settings.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Configuración de la cuenta del estudiante (cambiar contraseña, datos personales).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> style.css
+                                <span class="badge badge-css">CSS</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Estilos generales del panel del estudiante.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> subjects.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Lista de materias inscritas por el estudiante.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> syllabus.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Consulta de sílabos relacionados a las materias del estudiante.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> timetable.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Consulta de horarios de clases del estudiante.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> verifyRoleRedirect.php
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-student">Estudiante</span>
+                            </div>
+                            <div class="file-desc">
+                                Controla el acceso y redirige según el rol del estudiante.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="owner" class="section">
+                <div class="folder">
+                    <div class="folder-header">
+                        <div class="folder-icon">📁</div>
+                        <h3 class="folder-title owner-color">owner_panel/ (Panel de Propietario/Superadministrador)</h3>
+                    </div>
+                    
+                    <ul class="file-list">
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📄</span> general
+                                <span class="badge badge-php">PHP</span>
+                                <span class="badge badge-owner">Propietario</span>
+                            </div>
+                            <div class="file-desc">
+                                Panel exclusivo del superadministrador/propietario con control total del sistema.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="otros" class="section">
+                <div class="folder">
+                    <div class="folder-header">
+                        <div class="folder-icon">📁</div>
+                        <h3 class="folder-title">Otras Carpetas del Sistema</h3>
+                    </div>
+                    
+                    <ul class="file-list">
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> adminUploads/
+                            </div>
+                            <div class="file-desc">
+                                Archivos subidos por el administrador (documentos, imágenes, etc.).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> notesUploads/
+                            </div>
+                            <div class="file-desc">
+                                Apuntes o materiales subidos por docentes (PDFs, documentos, etc.).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> noticeUploads/
+                            </div>
+                            <div class="file-desc">
+                                Avisos o circulares cargados en el sistema.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> studentUploads/
+                            </div>
+                            <div class="file-desc">
+                                Archivos subidos por los estudiantes (tareas, proyectos, etc.).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> syllabusUploads/
+                            </div>
+                            <div class="file-desc">
+                                Archivos de sílabos subidos por administradores o docentes.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> teacherUploads/
+                            </div>
+                            <div class="file-desc">
+                                Materiales subidos por docentes (presentaciones, recursos, etc.).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> database/
+                            </div>
+                            <div class="file-desc">
+                                Scripts SQL y archivos de configuración de la base de datos.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> phpmailer/
+                            </div>
+                            <div class="file-desc">
+                                Librería para enviar correos electrónicos desde PHP.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> shared/
+                            </div>
+                            <div class="file-desc">
+                                Archivos compartidos entre módulos (cabeceras, menús, utilidades).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> css/
+                            </div>
+                            <div class="file-desc">
+                                Hojas de estilo globales del sistema.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> js/
+                            </div>
+                            <div class="file-desc">
+                                Archivos JavaScript globales.
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> errors/
+                            </div>
+                            <div class="file-desc">
+                                Páginas de error personalizadas (404, acceso denegado).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> images/
+                            </div>
+                            <div class="file-desc">
+                                Recursos gráficos (logos, fondos, iconos).
+                            </div>
+                        </li>
+                        
+                        <li class="file-item">
+                            <div class="file-name">
+                                <span class="file-icon">📁</span> screenshots/
+                            </div>
+                            <div class="file-desc">
+                                Capturas de pantalla de ejemplo del sistema.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>Documentación completa del Sistema de Gestión Escolar - Para fines de sustentación</p>
+            <p>© 2023 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar pestañas activas
+            document.querySelectorAll('.nav-tabs a').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+        }
+        
+        // Búsqueda simple
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchText = this.value.toLowerCase();
+            const fileItems = document.querySelectorAll('.file-item');
+            
+            fileItems.forEach(item => {
+                const fileName = item.querySelector('.file-name').textContent.toLowerCase();
+                const fileDesc = item.querySelector('.file-desc').textContent.toLowerCase();
+                
+                if (fileName.includes(searchText) || fileDesc.includes(searchText)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
